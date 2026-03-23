@@ -1,0 +1,38 @@
+# Exclude Desktop clutter — only track Claude Project 1
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mov
+*.mp4
+*.pdf
+*.dmg
+*.zip
+
+# Desktop noise
+.DS_Store
+.localized
+.__capcut_export_temp_folder_*/
+
+# Folder patterns to exclude (Desktop folders unrelated to project)
+0218/
+0222/
+0223/
+0223(1)/
+1204/
+1204(1)/
+1204(2)/
+1204(3)/
+1204(4)/
+1204(5)/
+untitled folder/
+Desktop - Gabriel*/
+Citrix Workspace/
+Citrix Workspace
+
+# Screenshots
+Screenshot*/
+LWScreenShot*/
+Screen\ Shot*/
+porfolio*/
+logo\ kirk.png
