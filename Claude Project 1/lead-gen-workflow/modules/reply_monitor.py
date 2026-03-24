@@ -1,3 +1,4 @@
+from __future__ import annotations
 """
 Monitor the inbox via IMAP and match replies to sent outreach emails.
 Returns a list of unprocessed reply dicts.
@@ -43,6 +44,18 @@ def _decode_header(raw) -> str:
 
 
 def _get_body(msg) -> str:
+    def _safe_decode(payload, charset):
+        if not payload:
+            return ""
+        for enc in [charset, "utf-8", "latin-1", "ascii"]:
+            if not enc:
+                continue
+            try:
+                return payload.decode(enc, errors="replace")
+            except (LookupError, UnicodeDecodeError):
+                continue
+        return payload.decode("latin-1", errors="replace")
+
     if msg.is_multipart():
         for part in msg.walk():
             ct = part.get_content_type()
@@ -50,12 +63,11 @@ def _get_body(msg) -> str:
             if ct == "text/plain" and "attachment" not in cd:
                 payload = part.get_payload(decode=True)
                 charset = part.get_content_charset() or "utf-8"
-                return payload.decode(charset, errors="replace")
+                return _safe_decode(payload, charset)
     else:
         payload = msg.get_payload(decode=True)
-        if payload:
-            charset = msg.get_content_charset() or "utf-8"
-            return payload.decode(charset, errors="replace")
+        charset = msg.get_content_charset() or "utf-8"
+        return _safe_decode(payload, charset)
     return ""
 
 
