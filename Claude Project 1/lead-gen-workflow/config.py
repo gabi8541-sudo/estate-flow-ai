@@ -3,8 +3,8 @@ from dotenv import load_dotenv
 
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"), override=True)
 
-# Anthropic
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
+# OpenAI
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 
 # SMTP (outbound)
 SMTP_HOST     = os.getenv("SMTP_HOST", "smtp.gmail.com")
@@ -31,8 +31,8 @@ SENDER_EMAIL = os.getenv("SENDER_EMAIL", SMTP_USER)
 # Loom / demo video
 DEMO_VIDEO_URL = os.getenv("DEMO_VIDEO_URL", "")
 
-# Claude model
-CLAUDE_MODEL = "claude-sonnet-4-6"
+# OpenAI model
+GPT_MODEL = "gpt-4o"
 
 # Output paths
 BASE_DIR        = os.path.dirname(__file__)
@@ -45,8 +45,8 @@ TEMPLATES_DIR   = os.path.join(BASE_DIR, "templates")
 def validate():
     """Return list of missing required config keys."""
     missing = []
-    if not ANTHROPIC_API_KEY:
-        missing.append("ANTHROPIC_API_KEY")
+    if not OPENAI_API_KEY:
+        missing.append("OPENAI_API_KEY")
     if not SMTP_USER or not SMTP_PASSWORD:
         missing.append("SMTP_USER / SMTP_PASSWORD")
     if not NOTIFY_EMAIL:

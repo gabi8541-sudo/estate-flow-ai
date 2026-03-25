@@ -1,3 +1,4 @@
+from __future__ import annotations
 """
 Classify incoming replies using Claude.
 Classifications: HOT | WARM | NEUTRAL | NOT_INTERESTED | BOUNCE | AUTO_REPLY | INVALID
@@ -5,7 +6,7 @@ Classifications: HOT | WARM | NEUTRAL | NOT_INTERESTED | BOUNCE | AUTO_REPLY | I
 
 import re
 import json
-import anthropic
+from openai import OpenAI
 import config
 from modules import logger
 
@@ -17,7 +18,7 @@ CLASSIFICATIONS = ["HOT", "WARM", "NEUTRAL", "NOT_INTERESTED", "BOUNCE", "AUTO_R
 def _get_client():
     global _client
     if _client is None:
-        _client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+        _client = OpenAI(api_key=config.OPENAI_API_KEY)
     return _client
 
 
@@ -99,15 +100,15 @@ def classify(reply: dict, sent_record: dict | None) -> dict:
         logger.log(lid, "reply_classify", "ok", {"classification": "INVALID"})
         return reply
 
-    # Claude classification
+    # OpenAI classification
     try:
         prompt = _build_prompt(reply, sent_record or {})
-        response = _get_client().messages.create(
-            model=config.CLAUDE_MODEL,
+        response = _get_client().chat.completions.create(
+            model=config.GPT_MODEL,
             max_tokens=400,
             messages=[{"role": "user", "content": prompt}],
         )
-        raw = response.content[0].text.strip()
+        raw = response.choices[0].message.content.strip()
         raw = re.sub(r"^```(?:json)?\s*", "", raw)
         raw = re.sub(r"\s*```$", "", raw)
         result = json.loads(raw)
